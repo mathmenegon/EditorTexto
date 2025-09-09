@@ -22,6 +22,7 @@ namespace EditorTexto
             Console.WriteLine("Menu de opções");
             Console.WriteLine("1 - Abrir arquivo");
             Console.WriteLine("2 - Criar novo arquivo");
+            Console.WriteLine("3 - Apagar arquivo");
             Console.WriteLine("0 - Sair");
             Console.WriteLine("Escolha uma opção: ");
             short opcao = short.Parse(Console.ReadLine()!);
@@ -33,7 +34,9 @@ namespace EditorTexto
                 case 1: 
                     Abrir(); break;
                 case 2:
-                    Editar(); break;
+                    Criar(); break;
+                case 3:
+                    Excluir(); break;
                 default:
                     Menu(); break;
             }
@@ -43,7 +46,7 @@ namespace EditorTexto
         {
             Console.Clear();
             Console.WriteLine("Qual o caminho do Arquivo?");
-            string caminho = Console.ReadLine();
+            string caminho = Console.ReadLine()!;
 
             using (var arquivo = new StreamReader(caminho))
             {
@@ -56,7 +59,7 @@ namespace EditorTexto
             Menu();
         }
 
-        static void Editar()
+        static void Criar()
         {
             Console.Clear();
             Console.WriteLine("Digite seu texto abaixo (ESC para sair)");
@@ -77,14 +80,30 @@ namespace EditorTexto
         {
             Console.Clear();
             Console.WriteLine("Digite o caminho para salvar o arquivo: ");
-            var caminho = Console.ReadLine();
+            var caminho = Console.ReadLine()!;
 
             using (var file = new StreamWriter(caminho))
             {
                 file.Write(texto);
             }
 
-            Console.WriteLine($"Arquivo {caminho} salvo Ccom sucesso");
+            Console.WriteLine($"Arquivo {caminho} salvo Com sucesso");
+            Console.ReadLine();
+            Menu();
+        }
+
+        static void Excluir()
+        {
+            Console.Clear();
+            Console.WriteLine("Digite o caminho do arquivo que quer excluir:");
+            string caminho = Console.ReadLine()!;
+
+            if (File.Exists(caminho))
+            {
+                File.Delete(caminho);
+            }
+
+            Console.WriteLine($"Arquivo {caminho} deletado com sucesso");
             Console.ReadLine();
             Menu();
         }
